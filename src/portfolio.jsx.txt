@@ -1,0 +1,402 @@
+import React, { useState } from 'react';
+import { Menu, X, ChevronRight, Download, Mail, Phone, MapPin, Layers, PenTool, Ruler, Layout, ArrowRight } from 'lucide-react';
+
+const Portfolio = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  // Navigation Links
+  const navLinks = [
+    { name: 'About', href: '#about' },
+    { name: 'Experience', href: '#experience' },
+    { name: 'Portfolio', href: '#portfolio' },
+    { name: 'Contact', href: '#contact' },
+  ];
+
+  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+
+  return (
+    <div className="min-h-screen bg-zinc-950 text-zinc-300 font-sans selection:bg-red-900 selection:text-white">
+      
+      {/* --- NAVIGATION --- */}
+      <nav className="fixed top-0 w-full z-50 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 border-2 border-red-600 flex items-center justify-center">
+              <span className="text-red-600 font-bold text-lg">V</span>
+            </div>
+            <span className="font-bold text-white tracking-widest text-sm">ARCH. SHINDE</span>
+          </div>
+
+          {/* Desktop Nav */}
+          <div className="hidden md:flex gap-8">
+            {navLinks.map((link) => (
+              <a 
+                key={link.name} 
+                href={link.href} 
+                className="text-sm font-medium hover:text-red-500 transition-colors uppercase tracking-wider"
+              >
+                {link.name}
+              </a>
+            ))}
+            <button className="text-sm font-medium text-red-500 border border-red-500 px-4 py-1 hover:bg-red-600 hover:text-white transition-all uppercase tracking-wider">
+              Resume
+            </button>
+          </div>
+
+          {/* Mobile Menu Toggle */}
+          <button onClick={toggleMenu} className="md:hidden text-white">
+            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+
+        {/* Mobile Nav Dropdown */}
+        {isMenuOpen && (
+          <div className="md:hidden bg-zinc-900 border-b border-zinc-800">
+            <div className="flex flex-col p-6 gap-4">
+              {navLinks.map((link) => (
+                <a 
+                  key={link.name} 
+                  href={link.href} 
+                  onClick={() => setIsMenuOpen(false)}
+                  className="text-lg font-medium hover:text-red-500"
+                >
+                  {link.name}
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </nav>
+
+      {/* --- HERO SECTION --- */}
+      <section className="relative pt-32 pb-20 px-6 min-h-screen flex flex-col justify-center border-b border-zinc-800">
+        <div className="max-w-7xl mx-auto w-full grid md:grid-cols-2 gap-12 items-center">
+          
+          {/* Text Content */}
+          <div className="space-y-6">
+            <div className="flex items-center gap-4 text-red-500 font-mono text-sm tracking-widest">
+              <span className="h-[1px] w-12 bg-red-600"></span>
+              PORTFOLIO 2025
+            </div>
+            
+            <h1 className="text-5xl md:text-7xl font-bold text-white leading-tight">
+              VAISHNAVI <br />
+              R. SHINDE
+            </h1>
+            
+            <h2 className="text-xl md:text-2xl text-zinc-400 font-light">
+              Aspiring Architect | Draftsperson | <span className="text-white">Detail-Oriented Designer</span>
+            </h2>
+
+            <p className="text-lg text-zinc-500 max-w-lg border-l-2 border-red-600 pl-6 italic">
+              "Transforming ideas into precise drawings, spatial logic, and thoughtful architecture."
+            </p>
+
+            <div className="pt-8 flex flex-wrap gap-4">
+              <a href="#portfolio" className="bg-red-600 text-white px-8 py-3 font-medium hover:bg-red-700 transition-colors uppercase tracking-wider">
+                View Projects
+              </a>
+              <a href="#contact" className="border border-zinc-600 text-white px-8 py-3 font-medium hover:border-white transition-colors uppercase tracking-wider">
+                Contact Me
+              </a>
+            </div>
+          </div>
+
+          {/* Abstract Graphic / Placeholder for Hero Image */}
+          <div className="relative h-96 w-full hidden md:flex items-center justify-center border border-zinc-800 bg-zinc-900/50">
+            {/* Architectural Grid Lines Graphic */}
+            <div className="absolute inset-0 opacity-20" style={{
+                backgroundImage: 'linear-gradient(#3f3f46 1px, transparent 1px), linear-gradient(90deg, #3f3f46 1px, transparent 1px)',
+                backgroundSize: '40px 40px'
+            }}></div>
+            
+            <div className="relative z-10 text-center space-y-4">
+              <Layers size={64} className="mx-auto text-zinc-700" />
+              <p className="font-mono text-zinc-500 text-sm">CLARITY. PRECISION. PURPOSE.</p>
+            </div>
+
+            {/* Decorative Elements */}
+            <div className="absolute top-0 right-0 w-32 h-32 border-t-2 border-r-2 border-red-600/50"></div>
+            <div className="absolute bottom-0 left-0 w-32 h-32 border-b-2 border-l-2 border-zinc-600"></div>
+          </div>
+        </div>
+        
+        {/* Bottom Tagline */}
+        <div className="absolute bottom-10 left-0 w-full text-center hidden md:block">
+           <p className="text-xs font-mono tracking-[0.5em] text-zinc-600 uppercase">Clarity. Precision. Purpose.</p>
+        </div>
+      </section>
+
+      {/* --- ABOUT SECTION --- */}
+      <section id="about" className="py-24 px-6 bg-zinc-900">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid md:grid-cols-12 gap-12">
+            
+            {/* Section Title */}
+            <div className="md:col-span-4 space-y-8">
+              <h3 className="text-red-500 font-mono tracking-widest text-sm">01. ABOUT ME</h3>
+              <h2 className="text-4xl font-bold text-white">
+                Designing with <br />
+                Technical <span className="text-red-500">Precision</span>
+              </h2>
+              <div className="p-6 bg-zinc-950 border border-zinc-800">
+                <h4 className="text-white font-bold mb-4 flex items-center gap-2">
+                  <Ruler size={18} className="text-red-500"/> Core Competencies
+                </h4>
+                <ul className="space-y-2 text-sm text-zinc-400">
+                  <li className="flex items-center gap-2"><div className="w-1 h-1 bg-red-500"></div> Clean, accurate drawings</li>
+                  <li className="flex items-center gap-2"><div className="w-1 h-1 bg-red-500"></div> Efficiency & fast learning</li>
+                  <li className="flex items-center gap-2"><div className="w-1 h-1 bg-red-500"></div> Strong façade system knowledge</li>
+                  <li className="flex items-center gap-2"><div className="w-1 h-1 bg-red-500"></div> Concept-to-drawing clarity</li>
+                  <li className="flex items-center gap-2"><div className="w-1 h-1 bg-red-500"></div> Deadline discipline</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Biography */}
+            <div className="md:col-span-8 space-y-6 text-zinc-400 leading-relaxed">
+              <p>
+                I am an Architecture student and detail-focused draftsperson specializing in <strong className="text-white">2D working drawings, façade documentation, and concept-driven design development</strong>. My strength lies in taking raw ideas and transforming them into accurate, high-quality technical drawings using AutoCAD, Revit, and SketchUp.
+              </p>
+              <p>
+                My experience spans residential layouts, commercial façade systems, ACP cladding, curtain walls, glazing systems, and interior planning. I adapt quickly to new workflows, learn fast, and work with precision — making me suitable for high-paced architectural offices and drafting teams.
+              </p>
+              <p>
+                Currently pursuing B.Arch at <strong className="text-white">RNS School of Architecture</strong>, I continually refine my skills in drafting, BIM, visualization, and AI-led design thinking.
+              </p>
+
+              {/* Tools/Skills Grid */}
+              <div className="pt-8">
+                 <h4 className="text-sm font-mono text-zinc-500 mb-4 uppercase tracking-widest">Software Proficiency</h4>
+                 <div className="flex flex-wrap gap-3">
+                    {['AutoCAD', 'Revit', 'SketchUp', 'Photoshop', 'Indesign', 'MS Office'].map(skill => (
+                      <span key={skill} className="px-4 py-2 bg-zinc-800 border border-zinc-700 text-sm hover:border-red-500 transition-colors cursor-default">
+                        {skill}
+                      </span>
+                    ))}
+                 </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* --- WORK EXPERIENCE --- */}
+      <section id="experience" className="py-24 px-6 border-y border-zinc-800">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-16">
+            <div>
+              <h3 className="text-red-500 font-mono tracking-widest text-sm mb-2">02. WORK EXPERIENCE</h3>
+              <h2 className="text-4xl font-bold text-white">Professional History</h2>
+            </div>
+            <div className="hidden md:block h-[1px] bg-zinc-800 flex-grow ml-12 mb-4"></div>
+          </div>
+
+          <div className="space-y-12">
+            
+            {/* Job 1 */}
+            <div className="group relative pl-8 md:pl-0">
+              {/* Timeline Line Mobile */}
+              <div className="absolute left-0 top-0 bottom-0 w-[1px] bg-zinc-800 md:hidden"></div>
+              <div className="absolute left-[-4px] top-2 w-2 h-2 rounded-full bg-red-600 md:hidden"></div>
+
+              <div className="grid md:grid-cols-12 gap-6 md:gap-12 transition-all">
+                <div className="md:col-span-4">
+                  <h3 className="text-2xl font-bold text-white group-hover:text-red-500 transition-colors">VRK DESIGNS</h3>
+                  <p className="text-zinc-500 font-mono text-sm mt-1">Architectural Intern</p>
+                  <p className="text-zinc-600 text-sm mt-2">3 Months Duration</p>
+                  <div className="mt-4 inline-block px-3 py-1 border border-zinc-800 text-xs text-zinc-400">Drafting + Design Support</div>
+                </div>
+                <div className="md:col-span-8">
+                  <ul className="space-y-3 text-zinc-400">
+                    <li className="flex items-start gap-3">
+                      <ArrowRight size={16} className="mt-1 text-red-500 shrink-0" />
+                      Assisted in developing concept-to-plan drawings for small to mid-scale residential projects.
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <ArrowRight size={16} className="mt-1 text-red-500 shrink-0" />
+                      Supported 3D massing and presentation drawings using SketchUp and Photoshop.
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <ArrowRight size={16} className="mt-1 text-red-500 shrink-0" />
+                      Prepared municipal drawing sets (basic layouts, area statements, compliance checks).
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <ArrowRight size={16} className="mt-1 text-red-500 shrink-0" />
+                      Improved workflow speed by organizing CAD layer standards and drawing sheets.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            {/* Divider */}
+            <div className="h-[1px] w-full bg-zinc-900"></div>
+
+            {/* Job 2 */}
+            <div className="group relative pl-8 md:pl-0">
+               {/* Timeline Line Mobile */}
+               <div className="absolute left-0 top-0 bottom-0 w-[1px] bg-zinc-800 md:hidden"></div>
+               <div className="absolute left-[-4px] top-2 w-2 h-2 rounded-full bg-red-600 md:hidden"></div>
+
+              <div className="grid md:grid-cols-12 gap-6 md:gap-12">
+                <div className="md:col-span-4">
+                  <h3 className="text-2xl font-bold text-white group-hover:text-red-500 transition-colors">SHIV IMPEX</h3>
+                  <p className="text-zinc-500 font-mono text-sm mt-1">2D Draftswoman (Intern)</p>
+                  <p className="text-zinc-600 text-sm mt-2">Structure Glazing & Façade Systems</p>
+                   <div className="mt-4 inline-block px-3 py-1 border border-zinc-800 text-xs text-zinc-400">Technical Detailing</div>
+                </div>
+                <div className="md:col-span-8">
+                  <ul className="space-y-3 text-zinc-400">
+                    <li className="flex items-start gap-3">
+                      <ArrowRight size={16} className="mt-1 text-red-500 shrink-0" />
+                      Created detailed 2D working drawings for various façade systems (ACP, Curtain Walls).
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <ArrowRight size={16} className="mt-1 text-red-500 shrink-0" />
+                      Produced installation layouts and coordinated technical revisions.
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <ArrowRight size={16} className="mt-1 text-red-500 shrink-0" />
+                      Conducted site measurement documentation ensuring accuracy.
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <ArrowRight size={16} className="mt-1 text-red-500 shrink-0" />
+                      Collaborated with architects and engineers to meet client requirements.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* --- PORTFOLIO (EMPTY SHEETS) --- */}
+      <section id="portfolio" className="py-24 px-6 bg-zinc-900">
+        <div className="max-w-7xl mx-auto">
+          <div className="mb-12">
+            <h3 className="text-red-500 font-mono tracking-widest text-sm mb-2">03. SELECTED WORKS</h3>
+            <h2 className="text-4xl font-bold text-white">Portfolio & Projects</h2>
+            <p className="text-zinc-500 mt-4 max-w-2xl">
+              A curated selection of drafting work, façade details, and architectural planning.
+              <br/><span className="italic text-xs text-zinc-600">(Placeholders below represent sheet layouts)</span>
+            </p>
+          </div>
+
+          {/* Grid of Empty Sheets / Placeholders */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            {/* Sheet 1 */}
+            <div className="group relative aspect-[4/3] bg-zinc-950 border border-zinc-800 hover:border-red-600 transition-all duration-300">
+              <div className="absolute inset-4 border border-dashed border-zinc-800 group-hover:border-zinc-700 flex flex-col items-center justify-center">
+                <Layout className="text-zinc-800 mb-4 group-hover:text-red-900 transition-colors" size={48} />
+                <span className="text-zinc-700 font-mono text-sm uppercase">Project 01</span>
+                <span className="text-zinc-800 text-xs mt-1">Residential Layout</span>
+              </div>
+              <div className="absolute bottom-0 left-0 bg-red-600 text-white text-xs font-bold px-3 py-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                VIEW SHEET
+              </div>
+            </div>
+
+            {/* Sheet 2 */}
+            <div className="group relative aspect-[4/3] bg-zinc-950 border border-zinc-800 hover:border-red-600 transition-all duration-300">
+              <div className="absolute inset-4 border border-dashed border-zinc-800 group-hover:border-zinc-700 flex flex-col items-center justify-center">
+                <PenTool className="text-zinc-800 mb-4 group-hover:text-red-900 transition-colors" size={48} />
+                <span className="text-zinc-700 font-mono text-sm uppercase">Project 02</span>
+                <span className="text-zinc-800 text-xs mt-1">Façade Detailing</span>
+              </div>
+              <div className="absolute bottom-0 left-0 bg-red-600 text-white text-xs font-bold px-3 py-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                VIEW SHEET
+              </div>
+            </div>
+
+            {/* Sheet 3 */}
+            <div className="group relative aspect-[4/3] bg-zinc-950 border border-zinc-800 hover:border-red-600 transition-all duration-300">
+              <div className="absolute inset-4 border border-dashed border-zinc-800 group-hover:border-zinc-700 flex flex-col items-center justify-center">
+                <Layers className="text-zinc-800 mb-4 group-hover:text-red-900 transition-colors" size={48} />
+                <span className="text-zinc-700 font-mono text-sm uppercase">Project 03</span>
+                <span className="text-zinc-800 text-xs mt-1">Commercial Concept</span>
+              </div>
+              <div className="absolute bottom-0 left-0 bg-red-600 text-white text-xs font-bold px-3 py-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                VIEW SHEET
+              </div>
+            </div>
+
+             {/* Sheet 4 */}
+             <div className="group relative aspect-[4/3] bg-zinc-950 border border-zinc-800 hover:border-red-600 transition-all duration-300">
+              <div className="absolute inset-4 border border-dashed border-zinc-800 group-hover:border-zinc-700 flex flex-col items-center justify-center">
+                <Ruler className="text-zinc-800 mb-4 group-hover:text-red-900 transition-colors" size={48} />
+                <span className="text-zinc-700 font-mono text-sm uppercase">Project 04</span>
+                <span className="text-zinc-800 text-xs mt-1">Technical Compliance</span>
+              </div>
+              <div className="absolute bottom-0 left-0 bg-red-600 text-white text-xs font-bold px-3 py-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                VIEW SHEET
+              </div>
+            </div>
+
+             {/* Sheet 5 - Empty for future */}
+             <div className="relative aspect-[4/3] bg-zinc-950/50 border border-zinc-900 flex flex-col items-center justify-center">
+                <span className="text-zinc-800 font-mono text-xs uppercase tracking-widest">[ Empty Sheet ]</span>
+            </div>
+             {/* Sheet 6 - Empty for future */}
+             <div className="relative aspect-[4/3] bg-zinc-950/50 border border-zinc-900 flex flex-col items-center justify-center">
+                <span className="text-zinc-800 font-mono text-xs uppercase tracking-widest">[ Empty Sheet ]</span>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* --- CONTACT SECTION --- */}
+      <section id="contact" className="py-24 px-6 border-t border-zinc-800">
+        <div className="max-w-4xl mx-auto text-center">
+          <h3 className="text-red-500 font-mono tracking-widest text-sm mb-6">04. CONTACT</h3>
+          <h2 className="text-5xl font-bold text-white mb-8">Let's Build Together</h2>
+          <p className="text-zinc-400 mb-12 text-lg">
+            I am currently open to internship opportunities and drafting collaborations.
+          </p>
+          
+          <div className="flex flex-col md:flex-row justify-center items-center gap-8 mb-12">
+            <a href="mailto:email@example.com" className="group flex items-center gap-4 bg-zinc-900 border border-zinc-800 px-8 py-4 hover:border-red-600 transition-all w-full md:w-auto">
+              <div className="p-3 bg-zinc-950 rounded-full text-red-500 group-hover:bg-red-600 group-hover:text-white transition-colors">
+                <Mail size={24} />
+              </div>
+              <div className="text-left">
+                <p className="text-xs text-zinc-500 uppercase tracking-wider">Email Me</p>
+                <p className="text-white font-medium">Get in Touch</p>
+              </div>
+            </a>
+
+            <a href="#" className="group flex items-center gap-4 bg-zinc-900 border border-zinc-800 px-8 py-4 hover:border-red-600 transition-all w-full md:w-auto">
+              <div className="p-3 bg-zinc-950 rounded-full text-red-500 group-hover:bg-red-600 group-hover:text-white transition-colors">
+                <Download size={24} />
+              </div>
+              <div className="text-left">
+                <p className="text-xs text-zinc-500 uppercase tracking-wider">Download</p>
+                <p className="text-white font-medium">Resume / CV</p>
+              </div>
+            </a>
+          </div>
+
+          <div className="flex justify-center gap-6 text-zinc-500">
+             <span className="flex items-center gap-2 text-sm"><MapPin size={16}/> Bengaluru, India</span>
+             <span className="hidden md:inline">|</span>
+             <span className="flex items-center gap-2 text-sm">Open to Relocation</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-8 border-t border-zinc-900 bg-zinc-950 text-center text-zinc-600 text-sm">
+        <p>&copy; 2025 Vaishnavi R. Shinde. All Rights Reserved.</p>
+        <p className="text-xs mt-2 font-mono">CLARITY. PRECISION. PURPOSE.</p>
+      </footer>
+
+    </div>
+  );
+};
+
+export default Portfolio;
